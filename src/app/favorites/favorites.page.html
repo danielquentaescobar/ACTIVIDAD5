@@ -1,0 +1,87 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      <ion-icon name="heart"></ion-icon>
+      Favoritos
+    </ion-title>
+    @if (favorites.length > 0) {
+      <ion-button 
+        slot="end" 
+        fill="clear" 
+        color="danger" 
+        (click)="clearAllFavorites()">
+        <ion-icon name="trash" slot="icon-only"></ion-icon>
+      </ion-button>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Ciudades Favoritas</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="container">
+    @if (favorites.length === 0) {
+      <ion-card>
+        <ion-card-content>
+          <div class="empty-state">
+            <ion-icon name="heart" size="large"></ion-icon>
+            <h2>No hay favoritos</h2>
+            <p>Busca el clima de una ciudad y agrégala a favoritos tocando el ❤️</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    } @else {
+      <div class="favorites-count">
+        <ion-badge color="primary">{{ favorites.length }} ciudad{{ favorites.length > 1 ? 'es' : '' }}</ion-badge>
+      </div>
+      
+      <ion-list>
+        @for (city of favorites; track city.name) {
+          <ion-item>
+            <ion-icon name="locationOutline" slot="start" color="primary"></ion-icon>
+            
+            <ion-label>
+              <h2>{{ city.name }}, {{ city.country }}</h2>
+              <div class="city-details">
+                @if (city.temp) {
+                  <span class="temperature">
+                    <ion-icon name="thermometer"></ion-icon>
+                    {{ formatTemperature(city.temp) }}
+                  </span>
+                }
+                @if (city.description) {
+                  <span class="description">{{ city.description }}</span>
+                }
+              </div>
+              <p class="time-added">
+                <ion-icon name="time"></ion-icon>
+                {{ getTimeAgo(city.addedAt) }}
+              </p>
+            </ion-label>
+            
+            <ion-button 
+              fill="clear" 
+              color="danger" 
+              slot="end" 
+              (click)="removeFavorite(city)">
+              <ion-icon name="trash" slot="icon-only"></ion-icon>
+            </ion-button>
+          </ion-item>
+        }
+      </ion-list>
+    }
+
+    <!-- Toast para notificaciones -->
+    <ion-toast
+      [isOpen]="isToastOpen"
+      [message]="toastMessage"
+      duration="2000"
+      position="top"
+      (didDismiss)="isToastOpen = false">
+    </ion-toast>
+  </div>
+</ion-content>

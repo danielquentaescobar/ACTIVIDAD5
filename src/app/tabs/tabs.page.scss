@@ -1,0 +1,16 @@
+// Estilos específicos para tabs
+ion-tabs {
+  ion-tab-bar {
+    padding-bottom: env(safe-area-inset-bottom);
+    
+    ion-tab-button {
+      ion-icon {
+        font-size: 1.4rem;
+      }
+      
+      ion-label {
+        margin-top: 6px;
+      }
+    }
+  }
+}

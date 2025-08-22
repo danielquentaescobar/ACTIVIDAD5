@@ -1,0 +1,23 @@
+// Estilos específicos para configuración
+.container {
+  ion-card {
+    ion-card-header {
+      ion-card-title {
+        ion-icon {
+          color: var(--ion-color-primary);
+        }
+      }
+    }
+    
+    ion-item {
+      ion-icon[slot="start"] {
+        color: var(--ion-color-primary);
+        margin-right: 16px;
+      }
+      
+      ion-toggle {
+        margin-left: auto;
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+// Estilos específicos para favoritos
+.container {
+  .empty-state {
+    ion-icon {
+      font-size: 4rem;
+      margin-bottom: 24px;
+    }
+  }
+
+  .favorites-count {
+    text-align: center;
+    margin: 16px 0;
+    
+    ion-badge {
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 20px;
+    }
+  }
+}
+
+ion-item {
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  
+  ion-icon[slot="start"] {
+    color: var(--ion-color-primary);
+    margin-right: 16px;
+    font-size: 1.4rem;
+  }
+  
+  ion-label {
+    .city-details {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 4px 0;
+      font-size: 0.9rem;
+      
+      .temperature {
+        display: flex;
+        align-items: center;
+        color: var(--ion-color-primary);
+        font-weight: 500;
+        
+        ion-icon {
+          font-size: 1rem;
+          margin-right: 4px;
+        }
+      }
+      
+      .description {
+        color: var(--ion-color-medium);
+        text-transform: capitalize;
+      }
+    }
+    
+    .time-added {
+      display: flex;
+      align-items: center;
+      color: var(--ion-color-medium);
+      font-size: 0.8rem;
+      margin-top: 4px;
+      
+      ion-icon {
+        font-size: 0.9rem;
+        margin-right: 4px;
+      }
+    }
+  }
+  
+  ion-button[slot="end"] {
+    --color: var(--ion-color-danger);
+    --padding-start: 8px;
+    --padding-end: 8px;
+  }
+}
+
+// Estilos para el header
+ion-header ion-toolbar {
+  ion-button[slot="end"] {
+    --color: var(--ion-color-danger);
+  }
+}
+
+// Lista sin líneas divisorias
+ion-list {
+  background: transparent;
+  padding: 0;
+  
+  ion-item {
+    --border-width: 0;
+    background: var(--ion-card-background);
+    margin-bottom: 8px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    
+    .dark & {
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+  }
+}

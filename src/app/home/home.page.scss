@@ -1,27 +1,145 @@
-#container {
+.container {
+  padding: 20px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.search-button {
+  margin: 20px 0;
+}
+
+.loading-container {
   text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  padding: 40px 20px;
+  
+  ion-spinner {
+    margin-bottom: 16px;
+  }
+  
+  p {
+    color: var(--ion-color-medium);
+    font-size: 14px;
+  }
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+// Estilos para el header de la ciudad con botón de favoritos
+.city-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  
+  .city-info {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    
+    ion-icon {
+      margin-right: 8px;
+      color: var(--ion-color-primary);
+    }
+  }
+  
+  ion-button {
+    --padding-start: 8px;
+    --padding-end: 8px;
+    margin: 0;
+    
+    ion-icon {
+      font-size: 1.5rem;
+    }
+    
+    &[color="danger"] ion-icon {
+      animation: heartbeat 0.3s ease-in-out;
+    }
+  }
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
+// Animación para el corazón
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
 }
 
-#container a {
-  text-decoration: none;
+.weather-info {
+  .main-weather {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    
+    .weather-icon {
+      width: 80px;
+      height: 80px;
+      margin-right: 16px;
+    }
+    
+    .temperature {
+      display: flex;
+      align-items: baseline;
+      
+      .temp-value {
+        font-size: 3.5rem;
+        font-weight: 300;
+        color: var(--ion-color-primary);
+      }
+      
+      .temp-unit {
+        font-size: 1.5rem;
+        color: var(--ion-color-medium);
+        margin-left: 4px;
+      }
+    }
+  }
+  
+  .weather-details {
+    text-align: center;
+    
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--ion-color-dark);
+    }
+    
+    .description {
+      margin: 0 0 24px 0;
+      font-size: 1rem;
+      color: var(--ion-color-medium);
+      text-transform: capitalize;
+    }
+    
+    .additional-info {
+      .info-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        font-size: 0.9rem;
+        color: var(--ion-color-dark);
+        
+        ion-icon {
+          margin-right: 8px;
+          color: var(--ion-color-primary);
+        }
+      }
+    }
+  }
+}
+
+ion-card {
+  margin: 16px 0;
+}
+
+ion-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+// Estilos para el toast
+ion-toast {
+  --background: var(--ion-color-primary);
+  --color: white;
+  --border-radius: 8px;
 }

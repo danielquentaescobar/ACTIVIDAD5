@@ -3,7 +3,8 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  openWeatherMapApiKey: '9ff337570b8ba9c0d9211b71d0040e13' // Necesitas obtener una API key válida de https://openweathermap.org/api
 };
 
 /*

@@ -35,3 +35,159 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/**
+ * Estilos Globales Minimalistas
+ */
+
+// Contenedor común para páginas
+.container {
+  padding: 20px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+// Estilos para estado vacío
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  
+  ion-icon {
+    color: var(--ion-color-medium);
+    margin-bottom: 16px;
+  }
+  
+  h2 {
+    color: var(--ion-color-medium);
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  
+  p {
+    color: var(--ion-color-medium);
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+// Toolbar minimalista
+ion-toolbar {
+  --background: var(--ion-toolbar-background);
+  --border-width: 0;
+  --border-style: none;
+  
+  ion-title {
+    font-weight: 500;
+    font-size: 1.1rem;
+    
+    ion-icon {
+      margin-right: 8px;
+      font-size: 1.2rem;
+    }
+  }
+}
+
+// Cards minimalistas
+ion-card {
+  --background: var(--ion-card-background);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin: 16px 0;
+  
+  .dark & {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+}
+
+ion-card-header {
+  padding-bottom: 8px;
+  
+  ion-card-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    
+    ion-icon {
+      margin-right: 8px;
+      font-size: 1.2rem;
+      color: var(--ion-color-primary);
+    }
+  }
+}
+
+// Items minimalistas
+ion-item {
+  --border-color: var(--ion-item-border-color);
+  --inner-padding-end: 16px;
+  --padding-start: 16px;
+  
+  ion-label h2 {
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  
+  ion-label p {
+    color: var(--ion-color-medium);
+    font-size: 0.9rem;
+  }
+}
+
+// Botones minimalistas
+ion-button {
+  --border-radius: 8px;
+  font-weight: 500;
+  text-transform: none;
+  
+  &.search-button {
+    margin: 20px 0;
+    height: 48px;
+  }
+}
+
+// Tab bar minimalista
+ion-tab-bar {
+  --background: var(--ion-tab-bar-background);
+  --border: 1px solid var(--ion-border-color);
+  border-top: 1px solid var(--ion-border-color);
+  
+  ion-tab-button {
+    --color: var(--ion-color-medium);
+    --color-selected: var(--ion-color-primary);
+    
+    ion-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+  }
+}
+
+// Input minimalista
+ion-input {
+  --border-radius: 8px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+// Toggle minimalista
+ion-toggle {
+  --track-background: var(--ion-color-light);
+  --track-background-checked: var(--ion-color-primary);
+  --handle-background: #ffffff;
+  --handle-background-checked: #ffffff;
+}
+
+// Lista minimalista
+ion-list {
+  background: transparent;
+  
+  ion-item:last-child {
+    --border-width: 0;
+  }
+}
+
+// Transiciones suaves
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
